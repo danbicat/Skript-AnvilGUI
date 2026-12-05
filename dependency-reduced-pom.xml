@@ -3,8 +3,14 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.derewah</groupId>
   <artifactId>Skript-AnvilGUI</artifactId>
-  <version>1.12</version>
+  <version>${revision}</version>
   <build>
+    <resources>
+      <resource>
+        <filtering>true</filtering>
+        <directory>src/main/resources</directory>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -36,6 +42,14 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>ci-version</id>
+      <properties>
+        <revision>1.12-build.${env.GITHUB_RUN_NUMBER}.${env.GITHUB_RUN_ATTEMPT}</revision>
+      </properties>
+    </profile>
+  </profiles>
   <repositories>
     <repository>
       <id>skript-releases</id>
@@ -79,5 +93,6 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.target>1.8</maven.compiler.target>
     <maven.compiler.source>1.8</maven.compiler.source>
+    <revision>1.12</revision>
   </properties>
 </project>
